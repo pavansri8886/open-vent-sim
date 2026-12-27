@@ -1,8 +1,6 @@
 
 import React from 'react';
 import { ParameterItem } from './ParameterItem';
-// AnesthesiaSection is removed
-// AnesthesiaConsumables is removed
 import { GasToggleButton } from './GasToggleButton';
 import { InlineModeSelector } from './InlineModeSelector';
 import { VentilationMode, AnestheticGasType, ParameterKey, AllParameters, OperatingMode, ICUSubMode, AlarmSettings, AlarmParameterKey, ActiveManeuver, AgentLevels, ThemeName, HumidifierSettings, GasConfig } from '../types';
@@ -40,7 +38,6 @@ interface LeftPanelProps {
 }
 
 const PanelTitle: React.FC<{ children: React.ReactNode, theme: ThemeName, className?: string }> = ({ children, theme, className }) => {
-  const themeColors = THEME_CONFIG[theme];
   return (
     <div className={`text-lg font-bold mb-3 text-white border-b-2 border-gray-700 pb-2 ${className || ''}`}>
       {children}
@@ -50,7 +47,6 @@ const PanelTitle: React.FC<{ children: React.ReactNode, theme: ThemeName, classN
 
 const ParameterGroup: React.FC<{ titleKey: TranslationKeys; children: React.ReactNode; isEmpty?: boolean, theme: ThemeName, className?: string }> = ({ titleKey, children, isEmpty, theme, className }) => {
   const { t } = useLanguage();
-  const themeColors = THEME_CONFIG[theme];
   if (isEmpty) return null;
   return (
     <div className={`mb-4 ${className || ''}`}>
@@ -115,7 +111,7 @@ const PowerToggleButton: React.FC<{ // Used for general ICU humidifier
 };
 
 
-// Local UI components for Anesthesia mode, based on removed AnesthesiaSection & AnesthesiaConsumables
+// Local UI components for Anesthesia mode
 const GasOptionCheckboxUi: React.FC<{
   gasKey: AnestheticGasType;
   config: Omit<GasConfig, 'name'> & { nameKey: keyof typeof GAS_CONFIG[AnestheticGasType]['nameKey'], label: string };

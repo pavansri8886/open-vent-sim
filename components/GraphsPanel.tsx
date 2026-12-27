@@ -5,7 +5,6 @@ import { HighFlowAnimation } from './HighFlowAnimation';
 import { WAVEFORM_CONFIGS, THEME_CONFIG, SWEEP_SPEED_OPTIONS } from '../constants';
 import { VentilationMode, AllParameters, OperatingMode, ICUSubMode, ActiveManeuver, ThemeName, SweepSpeedValue, VentilatorData } from '../types';
 import { useLanguage } from '../src/contexts/LanguageContext';
-import { TranslationKeys } from '../src/i18n/locales';
 import { generateWaveformPoint } from '../services/waveformService';
 
 

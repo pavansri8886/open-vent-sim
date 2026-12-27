@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   SimulatorSettings, AnestheticGasType, PatientGender, PatientPhysiologyPresetKey,
-  PostScreenKey, ThemeName, DefaultAnestheticAgentSetting, VentilationMode, SimulatorSettingsModalState, LastDisinfectionStatus, PatientPhysiologySettings
+  PostScreenKey, VentilationMode, SimulatorSettingsModalState, LastDisinfectionStatus, PatientPhysiologySettings
 } from '../types';
 import { useLanguage } from '../src/contexts/LanguageContext'; // Corrected path
-import { THEME_CONFIG, GAS_CONFIG, ANESTHETIC_GAS_ORDER, POST_SCREEN_CONFIG, PATIENT_PHYSIOLOGY_PRESETS_CONFIG, INITIAL_SIMULATOR_SETTINGS, VENT_MODES_CONFIG, HIGH_FLOW_PEDIATRIC_FGF_MIN, HIGH_FLOW_ADULT_FGF_MIN, HIGH_FLOW_TEMP_DEFAULT_ADULT, HIGH_FLOW_TEMP_DEFAULT_JUNIOR, INITIAL_PARAMETERS } from '../constants';
+import { THEME_CONFIG, GAS_CONFIG, ANESTHETIC_GAS_ORDER, POST_SCREEN_CONFIG, PATIENT_PHYSIOLOGY_PRESETS_CONFIG, INITIAL_SIMULATOR_SETTINGS, VENT_MODES_CONFIG, INITIAL_PARAMETERS } from '../constants';
 import { TouchNumericInput } from './TouchNumericInput'; // Import the new component
 import { TouchSlider } from './TouchSlider';
 import { TranslationKeys } from '../src/i18n/locales';

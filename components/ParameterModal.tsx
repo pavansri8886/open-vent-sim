@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { PARAMETER_DEFINITIONS, THEME_CONFIG, HIGH_FLOW_TEMP_VALUES_ADULT, HIGH_FLOW_TEMP_VALUES_JUNIOR } from '../constants';
+import { PARAMETER_DEFINITIONS, HIGH_FLOW_TEMP_VALUES_ADULT, HIGH_FLOW_TEMP_VALUES_JUNIOR } from '../constants';
 import { ParameterKey, ThemeName, OperatingMode, ICUSubMode, HighFlowInterfaceType } from '../types';
 import { useLanguage } from '../src/contexts/LanguageContext';
 
@@ -25,7 +25,6 @@ export const ParameterModal: React.FC<ParameterModalProps> = ({
   const [currentValueInModal, setCurrentValueInModal] = useState(initialValue);
   const [editableEPart, setEditableEPart] = useState<number>(2.0); // For ratio input
   const { t } = useLanguage();
-  const themeColors = THEME_CONFIG[currentTheme];
 
   useEffect(() => {
     if (isOpen) {

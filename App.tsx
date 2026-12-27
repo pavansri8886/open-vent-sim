@@ -14,8 +14,8 @@ import { ManualModal } from './components/ManualModal'; // New
 import { LivePatientSettingsModal } from './components/LivePatientSettingsModal'; // New
 import { ModernVentilatorInterface } from './components/ModernVentilatorInterface';
 import { AlarmLogsModal } from './components/AlarmLogsModal';
-import { VentilationMode, AnestheticGasType, ParameterKey, OperatingMode, ICUSubMode, PatientSettings, PatientPhysiologySettings, AlarmSettings, HumidifierSettings, AlarmParameterKey, ManeuverResultsPackage, ManeuverDisplayParameter, AgentLevels, PatientDataModalState, ThemeName, PostScreenKey, LastSelfTestResults, SelfTestItem, SimulatorSettings, AnesthesiaOffRequiredModalState, ManualModalState, ModalState, AllParameters, ActiveManeuver, SimulatorSettingsModalState, LastDisinfectionStatus, HighFlowInterfaceType, SweepSpeedValue, SweepSpeedOption, VentilatorData, AlarmEvent } from './types';
-import { INITIAL_PARAMETERS, INITIAL_PATIENT_SETTINGS, INITIAL_ALARM_SETTINGS, PARAMETER_DEFINITIONS, THEME_CONFIG, INITIAL_HUMIDIFIER_SETTINGS, MANEUVER_HOLD_DURATION_MS, MANEUVER_UNIT_CMH2O, MANEUVER_UNIT_ML_CMH2O, MANEUVER_UNIT_CMH2O_L_S, MANEUVER_UNIT_CMH2O_L, MANEUVER_UNIT_ML, GAS_CONFIG, AGENT_CONSUMPTION_REFERENCE_FGF_L_MIN, AGENT_CONSUMPTION_DURATION_SECONDS_AT_REF_FGF, SODA_LIME_MAX_LIFETIME_HOURS_HIGH_FGF, SODA_LIME_MIN_LIFETIME_HOURS_LOW_FGF, SODA_LIME_FGF_HIGH_THRESHOLD_L_MIN, SODA_LIME_FGF_LOW_THRESHOLD_L_MIN, ET_AGENT_TIME_CONSTANT_FACTOR, ET_AGENT_MIN_FGF_EFFECT, INITIAL_AGENT_LEVELS, O2_FLUSH_DURATION_MS, SNOOZE_DURATION_MS, DEFAULT_SELF_TEST_ITEMS, ANESTHESIA_POST_SELF_TEST_ITEMS, VENTILATOR_POST_SELF_TEST_ITEMS, SELF_TEST_ITEM_DURATION_MS, POST_SCREEN_CONFIG, INITIAL_SIMULATOR_SETTINGS, ANESTHETIC_GAS_ORDER, HIGH_FLOW_WATER_CONSUMPTION_FACTOR_PER_L_FGF_PER_INTERVAL, HIGH_FLOW_WATER_LOW_THRESHOLD_PERCENT, AMBIENT_TEMPERATURE, HIGH_FLOW_ADULT_FGF_MIN, HIGH_FLOW_PEDIATRIC_FGF_MIN, HIGH_FLOW_TEMP_DEFAULT_ADULT, HIGH_FLOW_TEMP_DEFAULT_JUNIOR, HIGH_FLOW_TEMP_MAX_JUNIOR, HIGH_FLOW_ADULT_FGF_MAX, HIGH_FLOW_PEDIATRIC_FGF_MAX, SWEEP_SPEED_OPTIONS, SWEEP_SPEED_TO_PIXEL_RATE_MAP, HIGH_FLOW_TEMP_MAX_ADULT, HIGH_FLOW_TEMP_MIN, HIGH_FLOW_PEDIATRIC_FGF_MAX as HIGH_FLOW_PEDIATRIC_FGF_MAX_CONSTANT, ALARMABLE_PARAMETERS_CONFIG } from './constants'; // Aliased import for clarity
+import { VentilationMode, AnestheticGasType, ParameterKey, OperatingMode, ICUSubMode, PatientSettings, PatientPhysiologySettings, AlarmSettings, HumidifierSettings, AlarmParameterKey, ManeuverResultsPackage, ManeuverDisplayParameter, AgentLevels, PatientDataModalState, ThemeName, PostScreenKey, LastSelfTestResults, SelfTestItem, SimulatorSettings, ManualModalState, ModalState, AllParameters, ActiveManeuver, HighFlowInterfaceType, SweepSpeedValue, VentilatorData, AlarmEvent } from './types';
+import { INITIAL_PARAMETERS, INITIAL_ALARM_SETTINGS, PARAMETER_DEFINITIONS, MANEUVER_HOLD_DURATION_MS, MANEUVER_UNIT_CMH2O, MANEUVER_UNIT_ML_CMH2O, MANEUVER_UNIT_CMH2O_L_S, MANEUVER_UNIT_CMH2O_L, MANEUVER_UNIT_ML, GAS_CONFIG, AGENT_CONSUMPTION_REFERENCE_FGF_L_MIN, AGENT_CONSUMPTION_DURATION_SECONDS_AT_REF_FGF, SODA_LIME_MAX_LIFETIME_HOURS_HIGH_FGF, SODA_LIME_MIN_LIFETIME_HOURS_LOW_FGF, SODA_LIME_FGF_HIGH_THRESHOLD_L_MIN, SODA_LIME_FGF_LOW_THRESHOLD_L_MIN, ET_AGENT_TIME_CONSTANT_FACTOR, ET_AGENT_MIN_FGF_EFFECT, O2_FLUSH_DURATION_MS, SNOOZE_DURATION_MS, DEFAULT_SELF_TEST_ITEMS, ANESTHESIA_POST_SELF_TEST_ITEMS, VENTILATOR_POST_SELF_TEST_ITEMS, SELF_TEST_ITEM_DURATION_MS, POST_SCREEN_CONFIG, INITIAL_SIMULATOR_SETTINGS, ANESTHETIC_GAS_ORDER, HIGH_FLOW_WATER_CONSUMPTION_FACTOR_PER_L_FGF_PER_INTERVAL, HIGH_FLOW_WATER_LOW_THRESHOLD_PERCENT, AMBIENT_TEMPERATURE, HIGH_FLOW_ADULT_FGF_MIN, HIGH_FLOW_PEDIATRIC_FGF_MIN, HIGH_FLOW_TEMP_MAX_JUNIOR, HIGH_FLOW_ADULT_FGF_MAX, SWEEP_SPEED_OPTIONS, SWEEP_SPEED_TO_PIXEL_RATE_MAP, HIGH_FLOW_TEMP_MAX_ADULT, HIGH_FLOW_TEMP_MIN, HIGH_FLOW_PEDIATRIC_FGF_MAX as HIGH_FLOW_PEDIATRIC_FGF_MAX_CONSTANT, ALARMABLE_PARAMETERS_CONFIG } from './constants'; // Aliased import for clarity
 import { useLanguage } from './src/contexts/LanguageContext';
 import { TranslationKeys } from './src/i18n/locales';
 import { getVentilatorData } from './services/waveformService';
@@ -1459,17 +1459,6 @@ const App: React.FC = () => {
   }, [simulatorSettings, isRecordingEnabledForNextSession, t, logSessionEvent, resetSnoozeState]);
 
 
-  const handleICUSubModeSelectionFromScreenInternal = useCallback((subMode: ICUSubMode) => {
-    let postKey: PostScreenKey | null = null;
-    if (subMode === 'invasive') {
-        postKey = 'icu_invasive_post';
-    } else if (subMode === 'non-invasive') {
-        postKey = 'icu_noninvasive_post';
-    }
-    logSessionEvent('record_log_icuSubMode_selected', { subMode });
-    setCurrentPostScreenKey(postKey);
-  }, [logSessionEvent]);
-
   const handleSelectIcuSubModeOnPostScreen = useCallback((subMode: ICUSubMode) => {
     setSelectedIcuSubModeOnPostScreen(subMode);
   }, []);
@@ -2337,7 +2326,6 @@ const App: React.FC = () => {
     return <ICUModeSelectionScreen onSelect={handleSelectICUSubMode} onBack={handlePowerOff} currentTheme={effectiveTheme} />;
   }
 
-  const isHighFlowMode = operatingMode === 'icu' && icuSubMode === 'high-flow';
   const isModernVentilator = operatingMode === 'icu' && (icuSubMode === 'invasive' || icuSubMode === 'non-invasive');
 
   if (isModernVentilator) {

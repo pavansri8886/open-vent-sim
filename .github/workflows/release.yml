@@ -1,13 +1,8 @@
 name: Build desktop apps
 
 # Builds the Windows and macOS installers.
-#  - on every pull request / push to main: build + tests, installers kept as artifacts
-#  - on a tag like v3.0.0: installers attached to the GitHub Release
+# Started by hand only in this copy.
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -23,8 +18,6 @@ jobs:
       - run: npm ci
         env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
       - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
 
   build:
     needs: test

@@ -32,7 +32,6 @@ interface RightPanelProps {
 
 const PanelTitle: React.FC<{ children: React.ReactNode, theme: ThemeName, className?: string, showCloseButton?: boolean, onClose?: () => void }> =
   ({ children, theme, className = '', showCloseButton, onClose }) => {
-  const themeColors = THEME_CONFIG[theme];
   return (
     <div className={`flex justify-between items-center text-lg font-bold mb-3 text-white border-b-2 border-gray-700 pb-2 ${className}`}>
       <span>{children}</span>
@@ -52,7 +51,6 @@ const PanelTitle: React.FC<{ children: React.ReactNode, theme: ThemeName, classN
 
 const ParameterGroup: React.FC<{ titleKey?: TranslationKeys; children: React.ReactNode; isEmpty?: boolean, theme: ThemeName, className?: string }> = ({ titleKey, children, isEmpty, theme, className = "" }) => {
   const { t } = useLanguage();
-  const themeColors = THEME_CONFIG[theme];
   if (isEmpty) return null;
   return (
     <div className={`mb-3 ${className}`}>

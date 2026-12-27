@@ -4,7 +4,7 @@ import { LeftPanel } from './LeftPanel';
 import { GraphsPanel } from './GraphsPanel';
 import { RightPanel } from './RightPanel';
 import { Footer } from './Footer';
-import { VentilationMode, AnestheticGasType, ParameterKey, AllParameters, OperatingMode, ICUSubMode, PatientSettings, AlarmSettings, HumidifierSettings, AlarmParameterKey, ActiveManeuver, ManeuverResultsPackage, AgentLevels, ThemeName, HighFlowInterfaceType, SweepSpeedValue, VentilatorData } from '../types';
+import { VentilationMode, AnestheticGasType, ParameterKey, AllParameters, OperatingMode, ICUSubMode, PatientSettings, AlarmSettings, HumidifierSettings, AlarmParameterKey, ActiveManeuver, ManeuverResultsPackage, AgentLevels, ThemeName, SweepSpeedValue, VentilatorData } from '../types';
 import { THEME_CONFIG } from '../constants';
 import { useLanguage } from '../src/contexts/LanguageContext';
 

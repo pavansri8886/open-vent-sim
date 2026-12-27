@@ -3,7 +3,6 @@ import React from 'react';
 import { VentilationMode, OperatingMode, ICUSubMode, ThemeName } from '../types';
 import { VENT_MODES_CONFIG, THEME_CONFIG } from '../constants';
 import { useLanguage } from '../src/contexts/LanguageContext';
-import { TranslationKeys } from '../src/i18n/locales';
 
 interface InlineModeSelectorProps {
   currentMode: VentilationMode;

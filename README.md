@@ -1,5 +1,7 @@
 # Open Vent Sim
 
+> **Modified copy, used as a test-automation practice app.** The simulator was created by Federico Lorenzo Barra and the Open Vent Sim contributors: see the [original project](https://github.com/fedebarra/open-vent-sim). Based on v3.12.0, MIT licence.
+
 **A free, open-source simulator of ICU ventilator, anaesthesia machine and high-flow oxygen — with an instructor console that runs on your classroom's own network.**
 
 [Versione italiana](README.it.md) · Version 3.12.0 — 11 December 2026 · MIT licence

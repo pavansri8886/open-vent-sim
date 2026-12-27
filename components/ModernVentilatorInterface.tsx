@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { GraphsPanel } from './GraphsPanel';
-import { VentilationMode, AnestheticGasType, ParameterKey, AllParameters, OperatingMode, ICUSubMode, PatientSettings, AlarmSettings, HumidifierSettings, AlarmParameterKey, ActiveManeuver, ManeuverResultsPackage, AgentLevels, ThemeName, HighFlowInterfaceType, SweepSpeedValue, VentilatorData } from '../types';
+import { VentilationMode, AnestheticGasType, ParameterKey, AllParameters, OperatingMode, ICUSubMode, PatientSettings, AlarmSettings, HumidifierSettings, AlarmParameterKey, ActiveManeuver, ManeuverResultsPackage, AgentLevels, ThemeName, SweepSpeedValue, VentilatorData } from '../types';
 import { THEME_CONFIG, PARAMETER_DEFINITIONS, VENT_MODES_CONFIG } from '../constants';
 import { useLanguage } from '../src/contexts/LanguageContext';
 

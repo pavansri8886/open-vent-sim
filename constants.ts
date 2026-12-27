@@ -1,5 +1,5 @@
 
-import { GasConfig, VentModeConfig, AnestheticGasType, VentilationMode, ParameterKey, ParameterSettings, PatientSettings, PatientGender, AlarmSettings, AlarmParameterKey, AlarmLimits, OperatingMode, ICUSubMode, HumidifierSettings, AgentLevels, ThemeColors, ThemeName, SelfTestItem, PostScreenKey, PostScreenConfig, SimulatorSettings, PatientPhysiologyPresetKey, DefaultAnestheticAgentSetting, DefaultSelfTestSetting, PatientPhysiologySettings, HighFlowInterfaceType, HighFlowSpecificSettings, LastDisinfectionStatus, AllParameters, SweepSpeedOption, SweepSpeedValue, VentilatorData } from './types';
+import { GasConfig, VentModeConfig, AnestheticGasType, VentilationMode, ParameterKey, ParameterSettings, PatientSettings, PatientGender, AlarmSettings, AlarmParameterKey, OperatingMode, ICUSubMode, HumidifierSettings, AgentLevels, ThemeColors, ThemeName, SelfTestItem, PostScreenKey, PostScreenConfig, SimulatorSettings, PatientPhysiologyPresetKey, PatientPhysiologySettings, HighFlowInterfaceType, LastDisinfectionStatus, AllParameters, SweepSpeedOption, SweepSpeedValue } from './types';
 import { TranslationKeys } from './src/i18n/locales'; // Corrected path
 
 export const GAS_CONFIG: Record<AnestheticGasType, Omit<GasConfig, 'name'> & { nameKey: TranslationKeys, label: string }> = {

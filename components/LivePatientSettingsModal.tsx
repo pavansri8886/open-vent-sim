@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
-import { PatientPhysiologySettings, PatientPhysiologyPresetKey, ThemeName, PatientPhysiologyPresetKey as PresetKey } from '../types';
+import { PatientPhysiologySettings, ThemeName, PatientPhysiologyPresetKey as PresetKey } from '../types';
 import { useLanguage } from '../src/contexts/LanguageContext';
-import { THEME_CONFIG, PATIENT_PHYSIOLOGY_PRESETS_CONFIG, INITIAL_PARAMETERS } from '../constants';
+import { THEME_CONFIG, PATIENT_PHYSIOLOGY_PRESETS_CONFIG } from '../constants';
 import { TouchNumericInput } from './TouchNumericInput';
 import { TouchSlider } from './TouchSlider';
 

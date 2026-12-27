@@ -40,7 +40,7 @@
   },
   "productName": "Open Vent Sim",
   "description": "Open-source mechanical ventilation and anesthesia machine simulator, with classroom instructor console over the local network.",
-  "author": "Federico Lorenzo Barra",
+  "author": "Open Vent Sim contributors",
   "license": "MIT",
   "homepage": "https://github.com/fedebarra/open-vent-sim",
   "main": "electron/main.mjs",
